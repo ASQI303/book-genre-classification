@@ -1,0 +1,14 @@
+# tests/test_tokenize.py
+import pytest
+
+from src.tokenizer import tokenize
+
+
+def test_tokenize_basic():
+    assert tokenize("Hello   WORLD") == ["hello", "world"]
+
+
+def test_tokenize_empty():
+    with pytest.raises(ValueError):
+        tokenize("")
+

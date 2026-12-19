@@ -1,0 +1,2 @@
+n_splits,n_repeats,n_scores,mean_accuracy,std_accuracy
+5,3,15,0.1825396825396825,0.031972642251316706

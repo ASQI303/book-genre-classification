@@ -1,0 +1,9 @@
+# GenAI log (resit)
+
+Some of my prompts from weeks 1 to 5 are written down in the GenAI sections of the weekly reports (`week01.md` to `week05.md`). Most prompts and outputs were not saved, and none were saved for the final pipeline, so this log only covers the resit. It lists the cases that are documented in the commit history of the `resit` branch. The tool in every row was an AI assistant that I used during the resit. The "what I asked" column describes the task, not the exact prompt, because I did not save the prompts.
+
+| Date | Tool | What I asked | What was wrong (file / error) | How I checked | What I kept / changed |
+|---|---|---|---|---|---|
+| 2026-11-08 | AI assistant (resit) | Review my repo against the grading feedback and fix the environment problems | `requirements.txt` was saved as UTF-16, which pip on Linux can't read | Commit `5a372bc` records the fix; later `make install` read this file with pip in WSL | Kept the fix: the file is now UTF-8, and the API and test dependencies were added (`5a372bc`) |
+| 2026-11-18 | AI assistant (resit) | Make `make install` create the virtual environment itself | In a fresh Ubuntu in WSL, `make install` failed with `/usr/bin/python3: No module named pip` | I ran `make install` in WSL myself and read the error | Kept the change and added the step `sudo apt install -y python3-pip python3-venv` to "How to run" in the README (`62823cf`) |
+| 2026-11-18 | AI assistant (resit) | Same Makefile change (the assistant used a `VENV` variable for the path to Python) | `Makefile`: `VENV` was empty in my environment, so I got `make: *** No rule to make target '/bin/python', needed by 'install'.  Stop.` | I ran `make install` in WSL myself and read the error | Changed the variable name to `VENV_DIR := .venv` and `PYTHON := $(VENV_DIR)/bin/python`, then `make install` worked (`6761df0`) |

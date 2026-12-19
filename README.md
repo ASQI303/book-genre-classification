@@ -56,7 +56,7 @@ Packages API, code and trained model into a Docker image
 Command: `make build`, `make run`  
 Artifacts: [Dockerfile](Dockerfile)
 
-Structure: `src/` (pipeline plus older exercises), `tests/`, `data/`, `reports/`, `exercises/`, `deployment/` (week 6 demo), `scripts/`, `keys/`. [exercises/README.md](exercises/README.md) lists the older exercises.
+Structure: `src/`, `tests/`, `data/`, `docs/`, `notebooks/`, `deployment/` (week 6 demo), `scripts/`.
 
 ## Text features and their limits
 
@@ -101,8 +101,8 @@ To try the API, run `make api` and open http://localhost:8000/docs. For Docker, 
 ## Deep-dives beyond the practicals
 
 I also made my own programs:
-- **Week 1:** the same change in three branches (VS Code, terminal, GitLab web interface), merged into `main` (merge commit [b90ca2a](https://gitlab.uvt.nl/rmd/2026-fall/u310148/-/commit/b90ca2a), [week 1 report](reports/week01.md)).
-- **Week 2:** my Git workflow as Makefile targets (commits [9c6262b](https://gitlab.uvt.nl/rmd/2026-fall/u310148/-/commit/9c6262b), [0ceba19](https://gitlab.uvt.nl/rmd/2026-fall/u310148/-/commit/0ceba19); later replaced by the pipeline Makefile) and [scripts/automation.sh](scripts/automation.sh) (commit [879284d](https://gitlab.uvt.nl/rmd/2026-fall/u310148/-/commit/879284d), still here) ([week 2 report](reports/week02.md)).
+- **Week 1:** the same change in three branches (VS Code, terminal, GitLab web interface), merged into `main` (merge commit [b90ca2a](https://gitlab.uvt.nl/rmd/2026-fall/u310148/-/commit/b90ca2a)).
+- **Week 2:** my Git workflow as Makefile targets (commits [9c6262b](https://gitlab.uvt.nl/rmd/2026-fall/u310148/-/commit/9c6262b), [0ceba19](https://gitlab.uvt.nl/rmd/2026-fall/u310148/-/commit/0ceba19); later replaced by the pipeline Makefile) and [scripts/automation.sh](scripts/automation.sh) (commit [879284d](https://gitlab.uvt.nl/rmd/2026-fall/u310148/-/commit/879284d), still here).
 - **Week 3:** a text analyzer class and its tests (commit [f176311](https://gitlab.uvt.nl/rmd/2026-fall/u310148/-/commit/f176311), [src/textanalyzer.py](src/textanalyzer.py), [tests/test_analyzer.py](tests/test_analyzer.py)).
 
 ## Trade-offs
@@ -129,7 +129,7 @@ My week 4 reviewer (u263423) suggested:
 
 ## GenAI Literacy Synthesis
 
-**Task patterns.** I mostly asked GenAI about errors and setup: "no module named source" (week 3), Docker permission errors (week 4, it suggested `sudo`), and data provenance (week 5). For my final pipeline it wrote the cleaning script, the FastAPI app and my Makefiles, and helped with scraping, TF-IDF, tests and Docker. I wrote the `BookPredictor` class, week 4, the week 5 scraping code and the week 6 workbook without GenAI. In the resit an AI assistant made the commits marked `Re #4`; it found problems I had missed, such as `requirements.txt` being saved in UTF-16, which pip on Linux can't read. Some prompts are in the GenAI sections of my weekly reports (weeks 1 to 5), but I did not save most prompts, and none for the final pipeline; that gap is a lesson in itself. The resit cases are in [reports/genai_log.md](reports/genai_log.md).
+**Task patterns.** I mostly asked GenAI about errors and setup: "no module named source" (week 3), Docker permission errors (week 4, it suggested `sudo`), and data provenance (week 5). For my final pipeline it wrote the cleaning script, the FastAPI app and my Makefiles, and helped with scraping, TF-IDF, tests and Docker. I wrote the `BookPredictor` class, week 4, the week 5 scraping code and the week 6 workbook without GenAI. In the resit an AI assistant made the commits marked `Re #4`; it found problems I had missed, such as `requirements.txt` being saved in UTF-16, which pip on Linux can't read. Some prompts are in the GenAI sections of my weekly reports (weeks 1 to 5), but I did not save most prompts, and none for the final pipeline; that gap is a lesson in itself.
 
 **Key limitations encountered.** In week 3 the code it suggested for my text analyzer was more advanced than what we had covered, so I rewrote it with simple loops ([src/textanalyzer.py](src/textanalyzer.py)). In the final pipeline the scraper saved one file name while the training script expected another, so I fixed the names by hand and changed the code and CSV several times before the model trained. I cannot trust GenAI without checking it.
 

@@ -27,7 +27,7 @@ testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.ruff]
-exclude = [".venv", "data", "results", "notebooks", "exercises"]
+exclude = [".venv", "data", "results", "notebooks"]
 line-length = 100
 
 [tool.ruff.lint]

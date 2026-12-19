@@ -15,8 +15,6 @@ The data is not committed to git. `make scrape` creates it, and `data/*` is git-
 
 **Numbers from my fresh-clone run on 18 Nov 2026:** 517 books scraped in 50 categories; `books_clean.csv` has 451 rows in 33 categories. SHA-256 of `books_clean.csv`: `7a5b0effc0cbf0a565384b7287c3d0ca3091fe8ac5741e38a319c82d5b19e5a2`. The results of that run are in [docs/evidence/](../docs/evidence/). An earlier run on 8 November 2026 also gave 517 and 451.
 
-The week 5 exercise scripts in `exercises/week05-scraping/` write `week5_books.csv` and `week5_books_clean.csv` instead, so they never overwrite these files.
-
 ## License
 The site states no explicit data license. It is a public sandbox intended for scraping practice, and the data is fictional shop content.
 
